@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Chiku ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 3rem;
+    }
+
+    h2 {
+      font-weight: 300;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      background: white;
+      color: #ff4f81;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      display: none;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 0.8;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <h2>For my favorite person, Chiku (Sutirtha)</h2>
+
+    <div class="card">
+      <p>
+        Hey Chiku,<br><br>
+        I made this little website just for you because you mean
+        the absolute world to me.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Will you be my Valentine? 💌</h2>
+
+      <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 🙄</button>
+      </div>
+
+      <div id="message">
+        YAYYY!!! 🥰❤️  
+        I knew it. You’re stuck with me forever.
+      </div>
+    </div>
+<div class="card">
+  <p style="font-size:1.2rem; line-height:1.8;">
+    Chiku,<br><br>
+    No matter where life takes us, I hope you always remember this —
+    you are deeply loved, endlessly appreciated, and incredibly special to me.
+    Thank you for being you, and for choosing me every day.
+    <br><br>
+    Happy Valentine’s Day, my love ❤️
+    <br><br>
+    Forever yours,<br>
+    <strong>Shru (Shreya)</strong>
+  </p>
+</div>
+
+    <footer>
+      Made with love 💕
+    </footer>
+  </div>
+
+  <script>
+    function sayYes() {
+  document.getElementById("message").style.display = "block";
+  document.getElementById("finalMessage").style.display = "block";
+  document.getElementById("finalMessage").scrollIntoView({ behavior: "smooth" });
+}
+
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 300);
+  </script>
+
+</body>
+</html>
